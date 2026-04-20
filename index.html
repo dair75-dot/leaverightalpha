@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeaveRight - Never Be Late Again</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-clock"></i></span>
+                <span class="logo-text">LeaveRight</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#" data-page="home" class="active"><i class="fas fa-home"></i> <span data-translate="Home">Home</span></a></li>
+                <li><a href="#" data-page="history"><i class="fas fa-history"></i> <span data-translate="History">History</span></a></li>
+                <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> <span data-translate="Settings">Settings</span></a></li>
+                <li><a href="#" data-page="docs"><i class="fas fa-file-alt"></i> <span data-translate="Dev Documentation">Dev Documentation</span></a></li>
+            </ul>
+        </nav>
+        <div class="recent-calculations" id="recent-calculations">
+            <h4 data-translate="Recent Calculations">Recent Calculations</h4>
+            <ul id="history-list"></ul>
+        </div>
+    </aside>
+    <button id="sidebar-open-button" class="sidebar-open-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+
+    <!-- Auth Screen -->
+    <div class="auth-screen" id="auth-screen">
+        <div class="auth-background"></div>
+        <div class="auth-card">
+            <div class="auth-hero">
+                <div class="city-lines"></div>
+                <div class="city-scene">
+                    <div class="building building--1"></div>
+                    <div class="building building--2"></div>
+                    <div class="building building--3"></div>
+                    <div class="building building--4"></div>
+                    <div class="building building--5"></div>
+                    <div class="window-grid window-grid--1"></div>
+                    <div class="window-grid window-grid--2"></div>
+                    <div class="neon-sign">LeaveRight</div>
+                    <div class="street-line"></div>
+                    <div class="street-line street-line--center"></div>
+                    <div class="street-lights"></div>
+                </div>
+                <div class="traffic-light"></div>
+                <div class="bridge"></div>
+                <div class="car car--one"></div>
+                <div class="car car--two"></div>
+                <div class="car car--three"></div>
+            </div>
+            <div class="auth-form-panel">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="login-tab" data-translate="Login">Login</button>
+                    <button type="button" class="auth-tab" id="register-tab" data-translate="Register">Register</button>
+                </div>
+                <form id="login-form" class="auth-form">
+                    <h2 data-translate="Welcome Back">Welcome Back</h2>
+                    <div class="form-group">
+                        <label for="login-email" data-translate="Email">Email</label>
+                        <input type="email" id="login-email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password" data-translate="Password">Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="calculate-btn" data-translate="Login">Login</button>
+                    <p class="auth-note" data-translate="Sign in to access LeaveRight dashboard.">Sign in to access LeaveRight dashboard.</p>
+                </form>
+                <form id="register-form" class="auth-form" style="display: none;">
+                    <h2 data-translate="Create Account">Create Account</h2>
+                    <div class="form-group">
+                        <label for="register-email" data-translate="Email">Email</label>
+                        <input type="email" id="register-email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password" data-translate="Password">Password</label>
+                        <input type="password" id="register-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="calculate-btn" data-translate="Register">Register</button>
+                    <p class="auth-note" data-translate="Register to start planning your route.">Register to start planning your route.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Map Background -->
+        <div class="map-background">
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="kazakhstan-map">
+                <!-- Simplified Kazakhstan map -->
+                <path d="M200,100 L600,100 L650,150 L650,250 L600,300 L550,350 L500,400 L450,450 L400,500 L350,550 L300,500 L250,450 L200,400 L150,350 L100,300 L100,200 Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                <!-- Add some cities as hotspots -->
+                <circle cx="400" cy="200" r="5" class="hotspot" data-city="Astana"/>
+                <circle cx="500" cy="300" r="5" class="hotspot" data-city="Almaty"/>
+                <circle cx="300" cy="350" r="5" class="hotspot" data-city="Shymkent"/>
+            </svg>
+        </div>
+
+        <!-- Home Page -->
+        <div class="page" id="home-page">
+            <div class="glass-panel calculator-panel">
+                <h2 data-translate="Departure Time Calculator">Departure Time Calculator</h2>
+                <form id="leave-calculator" class="calculator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="distance" data-translate="Distance (km)">Distance (km)</label>
+                            <input type="number" id="distance" placeholder="10" min="0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="transport"><i class="fas fa-car"></i> <span data-translate="Transport">Transport</span></label>
+                            <select id="transport">
+                                <option value="walking" data-translate="Walking">Walking</option>
+                                <option value="driving" data-translate="Driving">Driving</option>
+                                <option value="transit" data-translate="Public Transport">Public Transport</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" id="walking-options" style="display: none;">
+                        <label data-translate="Walking Speed">Walking Speed</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="walking-speed" value="slow" checked> <span data-translate="Slow (3 km/h)">Slow (3 km/h)</span></label>
+                            <label><input type="radio" name="walking-speed" value="fast"> <span data-translate="Fast (6 km/h)">Fast (6 km/h)</span></label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="buffer"><i class="fas fa-clock"></i> <span data-translate="Preparation Time">Preparation Time</span></label>
+                            <select id="buffer">
+                                <option value="easy" data-translate="Easy (+5 min)">Easy (+5 min)</option>
+                                <option value="medium" selected data-translate="Medium (+10 min)">Medium (+10 min)</option>
+                                <option value="hard" data-translate="Hard (+20 min)">Hard (+20 min)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="traffic" data-translate="Traffic Level (1-10)">Traffic Level (1-10)</label>
+                            <input type="range" id="traffic" min="1" max="10" value="1" step="1">
+                            <span id="traffic-value">1</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="arrival-time" data-translate="Arrival Time">Arrival Time</label>
+                        <input type="time" id="arrival-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="add-stopover"> <span data-translate="Add Stopover">Add Stopover</span></label>
+                    </div>
+                    <div id="stopover-fields" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="stopover-distance" data-translate="Stopover Distance (km)">Stopover Distance (km)</label>
+                                <input type="number" id="stopover-distance" placeholder="5" min="0" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="stopover-transport" data-translate="Stopover Transport">Stopover Transport</label>
+                                <select id="stopover-transport">
+                                    <option value="walking" data-translate="Walking">Walking</option>
+                                    <option value="driving" data-translate="Driving">Driving</option>
+                                    <option value="transit" data-translate="Public Transport">Public Transport</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="calculate-btn" data-translate="Calculate">Calculate</button>
+                </form>
+                <div id="result" class="result-box"></div>
+                <div class="gauge-container">
+                    <svg class="gauge" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="#e0e0e0" stroke-width="10"/>
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="#4CAF50" stroke-width="10" stroke-dasharray="314" stroke-dashoffset="314" id="gauge-circle"/>
+                    </svg>
+                    <div class="gauge-text" data-translate="Buffer:">Buffer: 100%</div>
+                </div>
+                <div class="action-buttons">
+                    <button id="copy-result" class="copy-btn" style="display: none;" data-translate="Copy Result">Copy Result</button>
+                    <button id="download-result" class="download-btn" style="display: none;" data-translate="Download as Text">Download as Text</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Page -->
+        <div class="page" id="history-page" style="display: none;">
+            <div class="glass-panel">
+                <h2 data-translate="Calculation History">Calculation History</h2>
+                <div id="full-history"></div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page" id="settings-page" style="display: none;">
+            <div class="glass-panel">
+                <h2 data-translate="Settings">Settings</h2>
+                <div class="settings-group">
+                    <label><input type="checkbox" id="auto-save"> <span data-translate="Auto-save form data">Auto-save form data</span></label>
+                </div>
+                <div class="settings-group">
+                    <label for="theme" data-translate="Theme">Theme</label>
+                    <select id="theme">
+                        <option value="dark" data-translate="Dark">Dark</option>
+                        <option value="light" data-translate="Light">Light</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label for="language" data-translate="Language">Language</label>
+                    <select id="language">
+                        <option value="en" data-translate="English">English</option>
+                        <option value="ru" data-translate="Русский">Русский</option>
+                        <option value="zh" data-translate="Chinese">Chinese</option>
+                        <option value="es" data-translate="Spanish">Spanish</option>
+                        <option value="fr" data-translate="French">French</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <button type="button" id="logout-btn" class="logout-btn" data-translate="Logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Dev Documentation -->
+    <div class="modal" id="docs-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2 data-translate="Dev Documentation">Dev Documentation</h2>
+            <!-- Insert the removed sections here -->
+            <section class="assessment">
+                <h3 data-translate="Alpha Version Assessment">Alpha Version Assessment</h3>
+                <div class="assessment-grid">
+                    <div class="assessment-card">
+                        <h3 data-translate="Alpha Product">Alpha Product</h3>
+                        <p data-translate="Alpha Product Description">This working prototype demonstrates the core LeaveRight feature: calculating the departure time using realistic user conditions.</p>
+                        <ul>
+                            <li data-translate="Supports walking, driving, public transport">Supports walking, driving, public transport</li>
+                            <li data-translate="Adds buffer time for preparation">Adds buffer time for preparation</li>
+                            <li data-translate="Simulates traffic level and delays">Simulates traffic level and delays</li>
+                            <li data-translate="Offers copy-to-clipboard and saved settings">Offers copy-to-clipboard and saved settings</li>
+                        </ul>
+                    </div>
+                    <div class="assessment-card">
+                        <h3 data-translate="Functionality Demonstration">Functionality Demonstration</h3>
+                        <p data-translate="Functionality Description">The LeaveRight Alpha version is a functional web application that calculates precise departure times. Users input distance, transport mode (with sub-options like walking speed), and preparation buffer time (Easy/Medium/Hard). A unique "Traffic Slider" (1–10) simulates real-world delays using a dynamic multiplier. The system calculates the result and provides color-coded urgency feedback (Green/Yellow/Red) based on the remaining time. Key features include a collapsible sidebar, route history saved via Local Storage, a "Copy to Clipboard" function, and a multi-stopover option for complex trips.</p>
+                        <ul>
+                            <li data-translate="Distance entry">Distance entry</li>
+                            <li data-translate="Transport type selection with speed logic">Transport type selection with speed logic</li>
+                            <li data-translate="Buffer time and traffic multiplier">Buffer time and traffic multiplier</li>
+                            <li data-translate="Result display with colored urgency alert">Result display with colored urgency alert</li>
+                        </ul>
+                    </div>
+                    <div class="assessment-card">
+                        <h3 data-translate="Development Evidence">Development Evidence</h3>
+                        <p data-translate="Development Description">The product was built using a modern stack of HTML5, CSS3, and JavaScript. I implemented a "Glassmorphism" UI to give the app a high-end, dashboard-like feel. The logic is handled by a modular JavaScript engine that calculates time using the formula: Time=(Distance/Speed)×Traffic+Buffer. A major technical challenge was ensuring data persistence; I solved this by using localStorage to sync the user's settings and history. I also used CSS Grid and Flexbox to ensure the app is fully responsive across all devices.</p>
+                        <ul>
+                            <li data-translate="HTML5 / CSS3 / JavaScript">HTML5 / CSS3 / JavaScript</li>
+                            <li data-translate="LocalStorage for state persistence">LocalStorage for state persistence</li>
+                            <li data-translate="Form validation with friendly errors">Form validation with friendly errors</li>
+                            <li data-translate="Sponsor interview included in the page">Sponsor interview included in the page</li>
+                        </ul>
+                    </div>
+                    <div class="assessment-card">
+                        <h3 data-translate="Improvements Plan">Improvements Plan</h3>
+                        <p data-translate="Improvements Description">Based on sponsor feedback and initial testing, the core calculation engine works well, but there is room for growth. My primary goal for the final version is to replace the manual distance input with a live map integration (Google Maps or Leaflet API) to automate route planning. I also plan to add real-time weather data coefficients, as rain or snow impacts travel speed. Additionally, I will implement a "Dark/Light" theme toggle and push notifications to alert users exactly when it is time to leave.</p>
+                        <ul>
+                            <li data-translate="Working core calculation logic">Working core calculation logic</li>
+                            <li data-translate="Future improvement: real maps and traffic API">Future improvement: real maps and traffic API</li>
+                            <li data-translate="Future improvement: responsive mobile flows">Future improvement: responsive mobile flows</li>
+                            <li data-translate="Future improvement: extended scheduling history">Future improvement: extended scheduling history</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="interview">
+                <h3 data-translate="Sponsor Interview">Sponsor Interview</h3>
+                <div class="full-interview">
+                    <div class="interview-header">
+                        <h3 data-translate="Interview with Alinur - Project Sponsor">Interview with Alinur - Project Sponsor</h3>
+                    </div>
+                    <div class="qa-section">
+                        <div class="qa-item">
+                            <p class="question" data-translate="Q: What is your initial impression of the LeaveRight project?">Q: What is your initial impression of the LeaveRight project?</p>
+                            <p class="answer" data-translate="The concept is excellent and addresses a real problem that affects students daily. I was impressed by how straightforward the solution is, yet effective. The timing calculation logic is sound and practical.">"The concept is excellent and addresses a real problem that affects students daily. I was impressed by how straightforward the solution is, yet effective. The timing calculation logic is sound and practical."</p>
+                        </div>
+                        <div class="qa-item">
+                            <p class="question" data-translate="Q: Do you think this application has market value?">Q: Do you think this application has market value?</p>
+                            <p class="answer" data-translate="Absolutely. The problem of being late is indeed relevant, especially among students. An application like this could be genuinely useful in everyday life. The target audience is clear, and the pain point is real.">"Absolutely. The problem of being late is indeed relevant, especially among students. An application like this could be genuinely useful in everyday life. The target audience is clear, and the pain point is real."</p>
+                        </div>
+                        <div class="qa-item">
+                            <p class="question" data-translate="Q: What are your thoughts on the user interface?">Q: What are your thoughts on the user interface?</p>
+                            <p class="answer" data-translate="The simplicity of the interface is a significant advantage. Users don't want to waste time on complex settings. The clean design makes it accessible to everyone, regardless of technical skill level.">"The simplicity of the interface is a significant advantage. Users don't want to waste time on complex settings. The clean design makes it accessible to everyone, regardless of technical skill level."</p>
+                        </div>
+                        <div class="qa-item">
+                            <p class="question" data-translate="Q: What improvements would you suggest?">Q: What improvements would you suggest?</p>
+                            <p class="answer" data-translate="For future versions, I recommend integrating real maps services like Google Maps and incorporating live traffic data. These features would make the application truly professional-grade and competitive in the market.">"For future versions, I recommend integrating real maps services like Google Maps and incorporating live traffic data. These features would make the application truly professional-grade and competitive in the market."</p>
+                        </div>
+                        <div class="qa-item">
+                            <p class="question" data-translate="Q: Final thoughts?">Q: Final thoughts?</p>
+                            <p class="answer" data-translate="The project has genuine practical value. With the suggested improvements, this could become essential for time-conscious individuals. Keep the interface simple while expanding backend capabilities.">"The project has genuine practical value. With the suggested improvements, this could become essential for time-conscious individuals. Keep the interface simple while expanding backend capabilities."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="technical">
+                <h3 data-translate="Tech Stack">Tech Stack</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-icon"><i class="fas fa-tools"></i></div>
+                        <h4 data-translate="Frontend">Frontend</h4>
+                        <p data-translate="HTML5, CSS3, JavaScript">HTML5, CSS3, JavaScript</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon"><i class="fas fa-globe"></i></div>
+                        <h4 data-translate="Platform">Platform</h4>
+                        <p data-translate="Web Browser">Web Browser</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon"><i class="fas fa-chart-bar"></i></div>
+                        <h4 data-translate="Features">Features</h4>
+                        <p data-translate="Smart Calculator">Smart Calculator</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon"><i class="fas fa-bolt"></i></div>
+                        <h4 data-translate="Performance">Performance</h4>
+                        <p data-translate="Fast & Responsive">Fast & Responsive</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team">
+                <h3 data-translate="Meet the Team">Meet the Team</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo-frame">
+                            <img src="images/Dair.jpeg" alt="Dair">
+                        </div>
+                        <h3 data-translate="Dair">Dair</h3>
+                        <p class="role" data-translate="Programming & Ideas">Programming & Ideas</p>
+                        <p class="bio" data-translate="Core logic & calculations">Core logic & calculations</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-photo-frame">
+                            <img src="images/Maulen.jpeg" alt="Maulen">
+                        </div>
+                        <h3 data-translate="Maulen">Maulen</h3>
+                        <p class="role" data-translate="Design & UI/UX">Design & UI/UX</p>
+                        <p class="bio" data-translate="Visual identity & interface">Visual identity & interface</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
